@@ -1,4 +1,4 @@
-# connectivity-watchdog
+# watchdog_sentinela
 
 Watchdog de hardware (`/dev/watchdog`) via daemon `watchdog` do Debian, com
 monitoramento de conectividade e escalonamento: recupera a rede primeiro,
@@ -27,6 +27,24 @@ reinicia a placa só se a queda persistir.
   internet na primeira instalação.
 
 ## Instalação
+
+Rode **no próprio Raspberry Pi alvo** (o `install.sh` copia arquivos para
+caminhos do sistema local — não instala remotamente).
+
+**1. Coloque este repositório no dispositivo.** Ex.:
+
+```sh
+# via git (se o Pi tiver acesso ao repositório)
+git clone <url-do-repo> watchdog_sentinela
+cd watchdog_sentinela
+
+# ou via scp, a partir da sua máquina
+scp -r watchdog_sentinela/ pi@<ip-do-pi>:~/
+# depois, no Pi:
+cd ~/watchdog_sentinela
+```
+
+**2. Execute o instalador como root:**
 
 ```sh
 sudo ./install.sh
